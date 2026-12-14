@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artemis Spatial Workbench</title>
+<meta name="description" content="A WebGL spatial omics workbench by Artemis Biolabs: millions of cells in the browser, linked UMAP, lasso statistics, neighbourhood enrichment, co-expression, region compare, an Ask panel that drives real computations, and editable figure export.">
+<link rel="icon" href="assets/artemis_mark.svg">
+<script>(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search),r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,seen=sessionStorage.getItem('artemis_spatial_workbench_intro');if(r||seen||q.has('skip')){d.classList.add('nointro')}else{d.classList.add('intro-on')}}catch(e){document.documentElement.classList.add('nointro')}})();</script>
+<link rel="stylesheet" href="css/intro.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/ux.css">
+</head>
+<body data-mode="section">
+<div id="intro" role="dialog" aria-label="Welcome">
+ <button class="skip" id="skip">Skip intro</button>
+ <svg viewBox="-17 -18 34 36" aria-hidden="true"><g class="glow"><line class="h" x1="-10.80" y1="10.83" x2="-8.90" y2="2.61" style="animation-delay:0.15s"/><line class="h" x1="-11.48" y1="-7.60" x2="-8.90" y2="2.61" style="animation-delay:0.20s"/><line class="h" x1="-11.48" y1="-7.60" x2="-14.99" y2="-5.70" style="animation-delay:0.25s"/><line class="h" x1="-11.48" y1="-7.60" x2="-1.81" y2="-13.92" style="animation-delay:0.30s"/><line class="h" x1="7.48" y1="10.83" x2="2.38" y2="2.61" style="animation-delay:0.35s"/><line class="h" x1="6.77" y1="-7.60" x2="-1.81" y2="-13.92" style="animation-delay:0.40s"/><line class="h" x1="6.77" y1="-7.60" x2="2.38" y2="2.61" style="animation-delay:0.45s"/><line class="h" x1="6.77" y1="-7.60" x2="14.54" y2="-5.70" style="animation-delay:0.50s"/><line class="h" x1="0.68" y1="-15.90" x2="-1.81" y2="-13.92" style="animation-delay:0.55s"/><line class="h" x1="-8.90" y1="2.61" x2="2.38" y2="2.61" style="animation-delay:0.60s"/><line class="v" x1="11.48" y1="7.60" x2="8.90" y2="-2.61" pathLength="1" style="animation-delay:0.200s"/><line class="v" x1="10.80" y1="-10.83" x2="14.54" y2="-5.70" pathLength="1" style="animation-delay:0.255s"/><line class="v" x1="-6.78" y1="7.60" x2="1.81" y2="13.92" pathLength="1" style="animation-delay:0.310s"/><line class="v" x1="-7.48" y1="-10.83" x2="-2.38" y2="-2.61" pathLength="1" style="animation-delay:0.365s"/><line class="v" x1="-10.80" y1="10.83" x2="-0.68" y2="15.90" pathLength="1" style="animation-delay:0.420s"/><line class="v" x1="7.48" y1="10.83" x2="-0.68" y2="15.90" pathLength="1" style="animation-delay:0.475s"/><line class="v" x1="11.48" y1="7.60" x2="1.81" y2="13.92" pathLength="1" style="animation-delay:0.530s"/><line class="v" x1="10.80" y1="-10.83" x2="8.90" y2="-2.61" pathLength="1" style="animation-delay:0.585s"/><line class="v" x1="1.81" y1="13.92" x2="-0.68" y2="15.90" pathLength="1" style="animation-delay:0.640s"/><line class="v" x1="-6.78" y1="7.60" x2="-14.54" y2="5.70" pathLength="1" style="animation-delay:0.695s"/><line class="v" x1="-7.48" y1="-10.83" x2="0.68" y2="-15.90" pathLength="1" style="animation-delay:0.750s"/><line class="v" x1="-10.80" y1="10.83" x2="-14.54" y2="5.70" pathLength="1" style="animation-delay:0.805s"/><line class="v" x1="15.00" y1="5.70" x2="14.54" y2="-5.70" pathLength="1" style="animation-delay:0.860s"/><line class="v" x1="7.48" y1="10.83" x2="15.00" y2="5.70" pathLength="1" style="animation-delay:0.915s"/><line class="v" x1="10.80" y1="-10.83" x2="0.68" y2="-15.90" pathLength="1" style="animation-delay:0.970s"/><line class="v" x1="11.48" y1="7.60" x2="15.00" y2="5.70" pathLength="1" style="animation-delay:1.025s"/><line class="v" x1="-6.78" y1="7.60" x2="-2.38" y2="-2.61" pathLength="1" style="animation-delay:1.080s"/><line class="v" x1="-2.38" y1="-2.61" x2="8.90" y2="-2.61" pathLength="1" style="animation-delay:1.135s"/><line class="v" x1="-14.54" y1="5.70" x2="-14.99" y2="-5.70" pathLength="1" style="animation-delay:1.190s"/><line class="v" x1="-7.48" y1="-10.83" x2="-14.99" y2="-5.70" pathLength="1" style="animation-delay:1.245s"/></g></svg>
+ <div class="ilock" aria-hidden="true"><span class="alogo"><img src="assets/artemis_lockup.svg" alt="Artemis Biolabs"></span><i></i><em>Spatial Workbench</em></div>
+ <div class="welcome"><div class="w" id="welcome-name">Artemis Spatial Workbench</div><div class="s">Prepared by Artemis Biolabs</div></div>
+ <div class="load"><div class="bar"><i></i></div><div>Loading the workbench <span class="dots"><span></span><span></span><span></span></span></div></div>
+</div>
+
+<header class="top">
+  <a class="brand" href="./"><img src="assets/artemis_mark.svg" alt="Artemis Biolabs"><div><b>Artemis <span>Spatial Workbench</span></b><em>spatial omics workbench</em></div></a>
+  <div class="mode" id="modeSw" role="tablist"></div>
+  <div class="sp"></div>
+  <div class="tb" role="toolbar">
+    <button class="ib" id="bLasso" title="Lasso region A (L, or Shift-drag)"><svg viewBox="0 0 20 20"><path d="M10 3c4.4 0 8 2.2 8 5s-3.6 5-8 5c-1.3 0-2.5-.2-3.6-.5M4.5 11.6C2.9 10.7 2 9.4 2 8c0-2.8 3.6-5 8-5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="5.5" cy="14.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 16.3 7 19" stroke="currentColor" stroke-width="1.6"/></svg><span>A</span></button>
+    <button class="ib b" id="bLassoB" title="Lasso region B (B, or Shift+Alt-drag)"><svg viewBox="0 0 20 20"><path d="M10 3c4.4 0 8 2.2 8 5s-3.6 5-8 5c-1.3 0-2.5-.2-3.6-.5M4.5 11.6C2.9 10.7 2 9.4 2 8c0-2.8 3.6-5 8-5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="5.5" cy="14.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>B</span></button>
+    <button class="ib" id="bClear" title="Clear selection (Esc)"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <button class="ib" id="bFit" title="Fit (F)"><svg viewBox="0 0 20 20"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <button class="ib" id="bUmap" title="Show or hide the UMAP"><svg viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 4v12" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    <i class="sep"></i>
+    <button class="btn" id="bPNG" title="Export the view as a 3x PNG figure (Shift+S)">PNG</button>
+    <button class="btn" id="bSVG" title="Export the view as editable SVG">SVG</button>
+  </div>
+</header>
+<main class="ws">
+  <aside class="rail">
+    <div class="sec"><div class="sh">PAINT</div>
+      <div class="ptabs" id="ptabs"><button data-t="types" class="on">Cell types</button><button data-t="regions">Regions</button><button data-t="gene">Gene</button></div>
+      <select id="levelSel" class="inp"></select>
+      <div id="geneBox" style="display:none"><input id="geneQ" class="inp" list="geneList" placeholder="Search genes" autocomplete="off"><datalist id="geneList"></datalist><div class="chips" id="geneQuick"></div></div>
+      <div id="legend" class="legend"></div>
+    </div>
+    <div class="sec tools"><div class="sh">WORKBENCH <span class="mut">real computations</span></div>
+      <button class="tool on" data-tool="selection"><i class="ti t1"></i><div><b>Selection statistics</b><span>Composition and every gene, lasso vs rest</span></div></button>
+      <button class="tool" data-tool="nhood"><i class="ti t2"></i><div><b>Neighbourhood enrichment</b><span>Who sits next to whom, by permutation</span></div></button>
+      <button class="tool" data-tool="coexpr"><i class="ti t3"></i><div><b>Gene co-expression</b><span>Cell-level and spatial partners</span></div></button>
+      <button class="tool" data-tool="region"><i class="ti t4"></i><div><b>Region compare</b><span>A vs B: cell types, volcano, genes</span></div></button>
+      <div class="wk" id="wk"><div class="wk-b"><i id="wkProg"></i></div><span id="wkT" class="mono">stats engine loading</span></div>
+    </div>
+  </aside>
+  <div class="gut" id="gutL" role="separator" aria-orientation="vertical" aria-label="Resize left rail" tabindex="0"></div>
+  <section class="stage">
+    <div class="stage-h"><span id="paneTitle"></span><span class="sp"></span><span class="lens">on screen <b id="lensN" class="mono">0</b> cells <span id="lensBar" class="lensbar"></span></span><span class="mono mut" id="fps"></span></div>
+    <div class="panes">
+      <div class="pane pT"><canvas id="cvT" class="pane-c"></canvas><canvas id="ovT" class="ov"></canvas><div class="pl">TISSUE</div><div class="sb" id="sbT"></div></div>
+      <div class="pgut" id="gutP" role="separator" aria-orientation="vertical" aria-label="Resize panes" tabindex="0"></div><div class="pane pU"><canvas id="cvU" class="pane-c"></canvas><canvas id="ovU" class="ov"></canvas><div class="pl">UMAP <span class="mut">linked</span></div></div>
+      <div class="pane pA"><canvas id="cvA" class="pane-c"></canvas><canvas id="ovA" class="ov"></canvas><div class="pl">ATLAS <span class="mut">click a section</span></div><div class="sb" id="sbA"></div><div class="aload" id="atlasLoad"><div id="atlasLoadTxt">Streaming the overview</div><div class="wk-b"><i id="atlasBar"></i></div></div></div>
+    </div>
+    <div class="hint mut slim"><kbd>L</kbd> lasso <kbd>B</kbd> compare <kbd>M</kbd> magnify <kbd>Esc</kbd> clear<button id="keysMore" class="keysmore" title="All shortcuts" aria-haspopup="true" aria-expanded="false">? keys</button><div id="keysPop" class="keyspop" role="menu"><b>Shortcuts</b><div class="krow"><kbd>drag</kbd><span>pan</span><kbd>wheel</kbd><span>zoom</span></div><div class="krow"><kbd>L</kbd><span>lasso A</span><kbd>B</kbd><span>lasso B</span></div><div class="krow"><kbd>Shift</kbd>-drag<span>quick lasso</span><kbd>Esc</kbd><span>clear</span></div><div class="krow"><kbd>F</kbd><span>fit view</span><kbd>A</kbd><span>overview</span></div><div class="krow"><kbd>M</kbd><span>magnifier probe</span><kbd>drag</kbd><span>move a selection</span></div><div class="krow"><kbd>Shift+S</kbd><span>export PNG</span></div></div></div>
+  </section>
+  <div class="gut" id="gutR" role="separator" aria-orientation="vertical" aria-label="Resize right panel" tabindex="0"></div>
+  <aside class="right">
+    <div class="rtabs" id="rtabs"><button data-r="ask" class="on">Ask</button><button data-r="res">Results</button><button data-r="nb">Notebook <span id="nbCount" class="cnt">0</span></button></div>
+    <div class="rp on" id="askw"></div>
+    <div class="rp" id="res"></div>
+    <div class="rp" id="nbw"><div class="nb-bar"><span class="nb-i mut">Every step as runnable Python (scanpy / scipy / squidpy), templated from the actual run — never model-generated.</span><span class="sp"></span><button class="lnk" id="nbCopyAll">Copy all</button><button class="lnk" id="nbDl">Download .py</button></div><div id="nb"></div></div>
+  </aside>
+</main>
+<footer class="status"><span id="stA"><i class="dot busy"></i>Loading</span><span class="sp"></span><span class="src">Built by Artemis Biolabs · public data only</span></footer>
+<div id="tip" class="tip"></div><div id="toast" class="toast"></div>
+<div id="dropzone" aria-hidden="true"><div class="dz-card"><b>Drop an .h5ad file</b><span>Parsed in your browser. Nothing uploads anywhere.</span><em id="dzErr"></em></div></div>
+<script>
+(function(){
+ const d=document.documentElement, el=document.getElementById('intro');
+ if(!el) return;
+ if(!d.classList.contains('intro-on')){el.remove(); return;}
+ let done=false;
+ function finish(){
+  if(done) return; done=true;
+  try{sessionStorage.setItem('artemis_spatial_workbench_intro','1')}catch(e){}
+  el.classList.add('out'); d.classList.remove('intro-on');
+  window.dispatchEvent(new Event('introdone'));
+  setTimeout(function(){el.remove()},800);
+ }
+ document.getElementById('skip').addEventListener('click', finish);
+ document.addEventListener('keydown', function k(e){if(e.key==='Escape'){finish(); document.removeEventListener('keydown',k)}});
+ setTimeout(finish, 3400);
+})();
+</script>
+
+<script src="js/gate.js"></script><script src="js/gl.js"></script><script src="js/charts.js"></script><script src="js/ux.js"></script><script src="js/ask.js"></script><script src="js/main.js"></script><script src="js/ingest.js"></script>
+</body></html>

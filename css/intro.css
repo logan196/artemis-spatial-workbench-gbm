@@ -1,0 +1,46 @@
+/* ---------- intro title sequence (from Cooper / Muscleblind portal, 25 Nov 2026; same sequence as Thakor) ---------- */
+#intro{position:fixed;inset:0;z-index:200;background:radial-gradient(120% 90% at 50% 40%,#123F48 0%,#0B1F2A 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#E4EEF0;font-family:Inter,system-ui,sans-serif;transition:opacity .7s cubic-bezier(.4,0,.2,1),visibility 0s linear .7s;padding:0 20px}
+html.nointro #intro{display:none}
+html.intro-on body{overflow:hidden}
+html.intro-on body > :not(#intro){opacity:0;visibility:hidden}
+#intro.out{opacity:0;visibility:hidden}
+#intro svg{width:168px;height:168px;overflow:visible}
+#intro line{stroke-linecap:round;fill:none}
+#intro line.v{stroke:#7FB8BE;stroke-width:.55;stroke-dasharray:1;stroke-dashoffset:1;animation:intro-draw .34s cubic-bezier(.5,0,.3,1) forwards}
+#intro line.h{stroke:#3E7F87;stroke-width:.3;stroke-dasharray:.06 .05;opacity:0;animation:intro-fadein .6s ease forwards}
+#intro .glow{filter:drop-shadow(0 0 6px rgba(127,184,190,.35))}
+@keyframes intro-draw{to{stroke-dashoffset:0}}
+@keyframes intro-fadein{to{opacity:1}}
+#intro .welcome{margin-top:22px;text-align:center;opacity:0;transform:translateY(10px);animation:intro-rise .8s cubic-bezier(.2,.7,.2,1) 1.75s forwards}
+#intro .welcome .w{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(26px,4.4vw,44px);font-weight:500;letter-spacing:-.015em;color:#fff;text-wrap:balance}
+#intro .welcome .s{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#9FC3C8;margin-top:12px}
+@keyframes intro-rise{to{opacity:1;transform:none}}
+#intro .load{position:absolute;bottom:56px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7C9AA3}
+#intro .bar{width:180px;height:2px;background:rgba(159,195,200,.18);border-radius:2px;overflow:hidden}
+#intro .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#5E9EA5,#CFE4E6);transform-origin:left;transform:scaleX(0);animation:intro-fill 3.2s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes intro-fill{to{transform:scaleX(1)}}
+#intro .dots span{display:inline-block;width:4px;height:4px;margin:0 2px;border-radius:50%;background:#9FC3C8;animation:intro-blink 1s infinite ease-in-out}
+#intro .dots span:nth-child(2){animation-delay:.15s}#intro .dots span:nth-child(3){animation-delay:.3s}
+@keyframes intro-blink{0%,80%,100%{opacity:.2;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+#intro .skip{position:absolute;top:20px;right:22px;background:transparent;border:1px solid rgba(159,195,200,.45);color:#CFE4E6;font:500 13px Inter,system-ui,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;transition:background .2s,border-color .2s}
+#intro .skip:hover,#intro .skip:focus-visible{background:rgba(159,195,200,.14);border-color:#CFE4E6;outline:none}
+#intro .ilock{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:14px 18px;background:#fff;border-radius:14px;padding:12px 22px;margin-top:26px;max-width:min(92vw,720px);box-shadow:0 20px 50px -24px rgba(0,0,0,.7);opacity:0;transform:translateY(8px) scale(.98);animation:intro-rise .7s cubic-bezier(.2,.7,.2,1) 1.15s forwards}
+#intro .ilock .alogo,#intro .ilock .clogo{display:flex;align-items:center;line-height:0}
+#intro .ilock .alogo img{display:block;height:clamp(30px,5.6vw,40px);width:auto;max-width:min(42vw,220px);object-fit:contain;opacity:0;clip-path:inset(0 100% 0 0);animation:intro-areveal .85s cubic-bezier(.2,.7,.2,1) 1.28s forwards}
+#intro .ilock .clogo img{display:block;height:clamp(28px,5.4vw,40px);width:auto;max-width:min(48vw,300px);object-fit:contain;opacity:0;transform:translateY(10px);animation:intro-crise .8s cubic-bezier(.2,.7,.2,1) 1.62s forwards}
+#intro .ilock .clogo.square img{height:clamp(44px,8vw,56px);max-width:56px}
+#intro .ilock .clogo.stacked img{height:clamp(52px,8.6vw,68px);max-width:120px}
+#intro .ilock > i{display:block;width:1px;height:28px;background:#d5dfdb;flex:none;opacity:0;transform:scaleY(.6);animation:intro-divider .5s ease 1.55s forwards}
+@keyframes intro-areveal{to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes intro-crise{to{opacity:1;transform:none}}
+@keyframes intro-divider{to{opacity:1;transform:none}}
+#intro .ilock::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);transform:translateX(-130%);animation:intro-shimmer .85s ease-in-out 2.35s forwards;pointer-events:none}
+@keyframes intro-shimmer{to{transform:translateX(130%)}}
+@media (max-width:900px){#intro .ilock{gap:10px 14px;padding:10px 14px}#intro .ilock .alogo img{height:28px}#intro .ilock .clogo img{height:26px}#intro .ilock .clogo.square img{height:44px;max-width:44px}#intro .ilock .clogo.stacked img{height:52px;max-width:96px}}
+@media (max-width:520px){#intro .ilock{flex-wrap:wrap;justify-content:center;row-gap:10px;max-width:100%}#intro .ilock > i{width:36px;height:1px}#intro .welcome .s{letter-spacing:.12em;line-height:1.6}}
+@media (prefers-reduced-motion:reduce){#intro{display:none!important}#intro .ilock,#intro .welcome,#intro line.v,#intro line.h,#intro .bar i,#intro .dots span,#intro .ilock .alogo img,#intro .ilock .clogo img,#intro .ilock > i,#intro .ilock::after{animation:none!important}}
+
+/* workbench: the dodecahedron turns while it draws */
+#intro > svg{animation:svw-spin 3.4s cubic-bezier(.3,.1,.2,1) forwards;transform-origin:50% 50%}
+@keyframes svw-spin{from{transform:rotate(-72deg) scale(.82)}to{transform:rotate(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){#intro > svg{animation:none}}

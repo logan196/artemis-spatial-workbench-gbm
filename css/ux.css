@@ -1,0 +1,122 @@
+/* ux.css: draggable dividers, Ask chat panel, drag-drop ingestion. House tokens only (var(--*) from app.css). */
+
+/* ---- resizable layout: override the fixed grid with vars the gutters drive ---- */
+.ws{grid-template-columns:var(--railW,286px) 5px minmax(0,1fr) 5px var(--rightW,384px)}
+.gut{cursor:col-resize;background:var(--line);position:relative;transition:background .15s}
+.gut:hover,.gut.drag,.gut:focus-visible{background:var(--a);outline:none}
+.gut::after{content:"";position:absolute;inset:0 -4px}
+.pgut{flex:none;width:5px;cursor:col-resize;background:var(--line);position:relative;z-index:3;transition:background .15s}
+.pgut:hover,.pgut.drag,.pgut:focus-visible{background:var(--a);outline:none}
+.pgut::after{content:"";position:absolute;inset:0 -4px}
+body.noumap .pgut,body[data-mode=atlas] .pgut{display:none}
+body.resizing{user-select:none;cursor:col-resize}
+body.resizing .pane-c{pointer-events:none}
+
+/* ---- Ask panel ---- */
+#askw{display:none;flex-direction:column;padding:0}
+#askw.on{display:flex}
+.chat{flex:1;overflow-y:auto;padding:12px 12px 8px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.msg{max-width:100%;font-size:12.5px;line-height:1.5}
+.msg.you{align-self:flex-end;background:var(--p3);border:1px solid var(--line2);border-radius:12px 12px 3px 12px;padding:7px 11px;color:var(--ink);max-width:88%}
+.msg.bot{align-self:stretch}
+.msg.bot .bub{background:var(--p2);border:1px solid var(--line);border-radius:3px 12px 12px 12px;padding:9px 11px}
+.msg.bot .bub p{margin:0 0 6px}.msg.bot .bub p:last-child{margin:0}
+.msg.bot .fig{margin:8px 0 2px}
+.msg .mut{font-size:11px}
+.msg .acts{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.msg .acts button{font-size:11px}
+.chat-hint{color:var(--mut);font-size:11.5px;padding:2px 2px 0}
+.chat-hint b{color:var(--ink2);font-weight:500}
+.chips.askx{margin:6px 0 0}
+.askbar{flex:none;border-top:1px solid var(--line);padding:9px 10px;display:flex;flex-direction:column;gap:6px;background:var(--p1)}
+.askrow{display:flex;gap:6px}
+.askrow .inp{flex:1}
+.askmode{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--mut)}
+.askmode .pill{border:1px solid var(--line2);border-radius:20px;padding:1px 8px;font:500 10px var(--mono);color:var(--ink2)}
+.askmode .pill.llm{color:var(--a);border-color:var(--a)}
+.askmode .lnk{margin-left:auto}
+.askkey{display:none;gap:6px}.askkey.on{display:flex}
+.typing{display:inline-flex;gap:3px;padding:2px 0}
+.typing i{width:5px;height:5px;border-radius:50%;background:var(--mut);animation:tblink 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes tblink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+
+/* ---- drop zone ---- */
+#dropzone{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(7,8,11,.82);backdrop-filter:blur(4px)}
+#dropzone.on{display:flex}
+.dz-card{border:2px dashed var(--a);border-radius:16px;padding:34px 48px;text-align:center;display:flex;flex-direction:column;gap:8px;background:var(--p1)}
+.dz-card b{font-size:17px;color:#fff}
+.dz-card span{color:var(--mut);font-size:12.5px}
+.dz-card em{color:var(--b);font-style:normal;font-size:12px;min-height:14px}
+
+/* mode rules must override the inline pane flex set by the divider drag */
+body[data-mode=atlas] .pT, body[data-mode=atlas] .pU { flex: 0.0001 !important; }
+body.noumap .pU { flex: 0.0001 !important; }
+
+/* ---- header dataset/section switcher ---- */
+#dsSel{appearance:none;-webkit-appearance:none;background:var(--p2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239aa7b2' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid var(--line2);border-radius:10px;color:var(--ink);font:600 12px/1 Inter,system-ui,sans-serif;padding:0 28px 0 12px;height:34px;cursor:pointer;max-width:170px}
+#dsSel:hover,#dsSel:focus-visible{border-color:var(--a);outline:none}
+
+/* ---- slim hint bar + shortcuts popover ---- */
+.hint.slim{display:flex;align-items:center;gap:6px;position:relative}
+.keysmore{margin-left:4px;border:1px solid var(--line2);background:var(--p2);color:var(--mut);border-radius:8px;font:500 10.5px var(--mono);padding:2px 8px;cursor:pointer}
+.keysmore:hover{color:var(--ink);border-color:var(--a)}
+.keyspop{display:none;position:absolute;left:0;bottom:26px;z-index:40;background:var(--p1);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.45);min-width:230px}
+.keyspop.on{display:block}
+.keyspop b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+.keyspop .krow{display:flex;align-items:center;gap:6px;margin:5px 0;font-size:11.5px;color:var(--mut)}
+.keyspop .krow span{margin-right:10px;color:var(--ink2)}
+
+/* ---- chat polish ---- */
+.msg{font-size:13px}
+.msg.you{background:color-mix(in srgb,var(--a) 12%,var(--p2));border:1px solid color-mix(in srgb,var(--a) 30%,var(--line2));border-radius:14px 14px 4px 14px;padding:8px 12px}
+.msg.bot .bub{background:color-mix(in srgb,#fff 2.5%,var(--p2));border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:11px 13px}
+.greet-h{font-size:14.5px;font-weight:650;color:#fff;margin:0 0 2px}
+.chips.askx{display:flex;flex-wrap:wrap;gap:6px}
+.chips.askx .chip{border-radius:20px;padding:4px 11px;font-size:11.5px;background:var(--p1);border:1px solid var(--line2);transition:border-color .12s,color .12s}
+.chips.askx .chip:hover{border-color:var(--a);color:var(--a)}
+.askbar{padding:10px 11px}
+.askrow .inp{height:34px;font-size:12.5px}
+.askrow .btn{height:34px}
+.askkey{display:none;flex-direction:column;gap:6px}.askkey.on{display:flex}
+.askpriv{font-size:10.5px;line-height:1.45;color:var(--mut)}
+
+/* ---- publication figure cards: white panel under a dark chrome strip ---- */
+.fig{background:#fff;border-color:var(--line2)}
+.fig-t{background:var(--p2)}
+.fig-b{background:#fff;padding:0}
+.fig-b svg{display:block}
+
+/* ---- notebook: VS Code dark+ editor cells ---- */
+.nb-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.nb-bar .nb-i{font-size:10.5px;line-height:1.45}
+.nb-e{background:#1e1e1e;border:1px solid #333a45;border-radius:8px;margin:8px 0;overflow:hidden}
+.nb-h{display:flex;align-items:center;gap:8px;background:#252526;padding:5px 10px;font-size:11px;color:#9da5b4;border-bottom:1px solid #2d2d2d}
+.nb-t{color:#4ec9b0;font-weight:600}
+.nb-copy{background:none;border:1px solid #3a4450;border-radius:5px;color:#9da5b4;font:10px/1 "JetBrains Mono",Menlo,monospace;padding:3px 7px;cursor:pointer}
+.nb-copy:hover{color:#e6edf0;border-color:#5ED3C6}
+.nb-c{margin:0;padding:9px 11px;font:11.5px/1.6 "JetBrains Mono",Menlo,monospace;color:#d4d4d4;background:#1e1e1e;overflow-x:auto;white-space:pre}
+.nb-r{padding:6px 11px;border-top:1px solid #2d2d2d;font-size:11px;color:#9aa7b2;background:#1b1d22}
+.tok-k{color:#c586c0}.tok-s{color:#ce9178}.tok-n{color:#b5cea8}.tok-c{color:#6a9955;font-style:italic}.tok-f{color:#dcdcaa}.tok-b{color:#4ec9b0}
+/* ---- live lasso HUD ---- */
+#lassoHud{position:fixed;z-index:70;display:none;pointer-events:none;background:rgba(11,14,19,.92);border:1px solid #5ED3C6;color:#e6edf0;font:11px/1 "JetBrains Mono",Menlo,monospace;padding:4px 9px;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+#lassoHud.b{border-color:#FFB547}
+/* ---- computing skeleton ---- */
+.live-sk{padding:14px;border:1px dashed var(--line2);border-radius:10px;margin:10px 0}
+.live-sk p{margin:0;font-size:12px;color:var(--ink2)}
+.sk-bar{height:4px;border-radius:2px;background:linear-gradient(90deg,#1b2129,#5ED3C6,#1b2129);background-size:200% 100%;animation:skm 1.1s linear infinite;margin-bottom:10px}
+@keyframes skm{to{background-position:-200% 0}}
+@media (prefers-reduced-motion: reduce){.sk-bar{animation:none;background:#5ED3C6}}
+
+/* ---- H&E underlay ---- */
+.pane-c{background:#07080b}
+.pane-c.glass{background:transparent}
+#heT{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#heBtn{position:absolute;left:10px;top:40px;z-index:5;background:rgba(11,14,19,.85);border:1px solid var(--line2);border-radius:7px;color:var(--ink2);font:10.5px/1 Inter,sans-serif;letter-spacing:.4px;padding:5px 9px;cursor:pointer}
+#heBtn.on{border-color:#5ED3C6;color:#5ED3C6}
+#heBtn:hover{color:#e6edf0}
+
+/* ---- magnifier + movable selection ---- */
+.pane-c.mag{cursor:zoom-in}
+#lassoHud.mag{border-color:#5ED3C6;max-width:420px}
+#lassoHud i{display:inline-block;width:8px;height:8px;border-radius:2px;margin:0 3px 0 7px}

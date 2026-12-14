@@ -1,0 +1,50 @@
+{
+ "datasets": [
+  {
+   "slug": "gbm",
+   "dir": "gbm",
+   "manifest": "gbm.json",
+   "name": "GBM-Space Xenium (de Jong et al.)",
+   "short": "AT4-FO-2 \u00b7 core-dominant",
+   "tab_title": "Artemis Spatial Workbench \u00b7 GBM-Space Xenium (de Jong et al.)",
+   "default": true,
+   "cohort": "de Jong et al. \u00b7 GBM-Space Xenium (single-cell)"
+  },
+  {
+   "slug": "at12fo1",
+   "dir": "at12fo1",
+   "manifest": "at12fo1.json",
+   "name": "GBM-Space Xenium (de Jong et al.)",
+   "short": "AT12-FO-1 \u00b7 hypoxic core",
+   "tab_title": "Artemis Spatial Workbench \u00b7 GBM-Space Xenium (de Jong et al.)",
+   "cohort": "de Jong et al. \u00b7 GBM-Space Xenium (single-cell)"
+  },
+  {
+   "slug": "at15fob2",
+   "dir": "at15fob2",
+   "manifest": "at15fob2.json",
+   "name": "GBM-Space Xenium (de Jong et al.)",
+   "short": "AT15-FO-B2 \u00b7 infiltrated edge",
+   "tab_title": "Artemis Spatial Workbench \u00b7 GBM-Space Xenium (de Jong et al.)",
+   "cohort": "de Jong et al. \u00b7 GBM-Space Xenium (single-cell)"
+  },
+  {
+   "slug": "at13fo1",
+   "dir": "at13fo1",
+   "manifest": "at13fo1.json",
+   "name": "GBM-Space Xenium (de Jong et al.)",
+   "short": "AT13-FO-1 \u00b7 pure margin",
+   "tab_title": "Artemis Spatial Workbench \u00b7 GBM-Space Xenium (de Jong et al.)",
+   "cohort": "de Jong et al. \u00b7 GBM-Space Xenium (single-cell)"
+  },
+  {
+   "slug": "greenwald",
+   "dir": "greenwald",
+   "manifest": "greenwald.json",
+   "name": "Greenwald et al. GBM Visium",
+   "short": "MGH258 \u00b7 Visium + H&E",
+   "tab_title": "Artemis Spatial Workbench \u00b7 Greenwald et al. GBM Visium",
+   "cohort": "Greenwald et al. \u00b7 10x Visium (spots)"
+  }
+ ]
+}
